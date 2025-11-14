@@ -1,8 +1,11 @@
 import React from 'react'
+import Settinglayout from '../Pagelayout/Settinglayout'
 
 const Setting = () => {
   return (
-    <div>Setting</div>
+    <div>
+      <Settinglayout/>
+    </div>
   )
 }
 

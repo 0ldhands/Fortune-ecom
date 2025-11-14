@@ -93,21 +93,25 @@ export const Checkout = () => {
     const mailref=useRef('')
     const add1ref=useRef('')
     const add2ref=useRef('')
-    const payref=useRef('')
+  
 
-    const data={
+    const[pay,setPay]=useState('')
+
+    
+
+    const addCheckform=(e)=>{
+      const data={
         cname:nameref.current.value,
         cmobile:mobileref.current.value,
         cmail:mailref.current.value,
         cadd:add1ref.current.value,
         cdd2:add2ref.current.value,
-        cpay:payref.current.value
+        cpay:pay
     }
-
-    const addCheckform=(e)=>{
         e.preventDefault()
-        setCheck(cart.map((cur)=>({...cart,...data})))
-        console.log(check)
+        setCheck(cart.map((cur)=>({...cur,...data})))
+      
+        setTog(!tog)
     }
     
     
@@ -178,15 +182,15 @@ export const Checkout = () => {
           <label className="block text-gray-700 font-medium mb-2">Payment Method</label>
           <div className="flex items-center space-x-4">
             <label className="flex items-center space-x-2">
-              <input type="radio" name="payment" value="Upi" className="text-blue-500" ref={payref} />
+              <input type="radio" name="payment" value="Upi" className="text-blue-500" onChange={(e)=>setPay(e.target.value)} />
               <span>UPI</span>
             </label>
             <label className="flex items-center space-x-2">
-              <input type="radio" name="payment" value="Card" className="text-blue-500" ref={payref}/>
+              <input type="radio" name="payment" value="Card" className="text-blue-500" onChange={(e)=>setPay(e.target.value)} />
               <span>Card</span>
             </label>
             <label className="flex items-center space-x-2">
-              <input type="radio" name="payment" value="Cash" className="text-blue-500" ref={payref} />
+              <input type="radio" name="payment" value="Cash" className="text-blue-500" onChange={(e)=>setPay(e.target.value)}  />
               <span>Cash</span>
             </label>
           </div>
@@ -196,7 +200,6 @@ export const Checkout = () => {
         <button
           type="submit"
           className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
-          onClick={()=>setTog(!tog)}
         >
           Confirm Order
         </button>

@@ -1,8 +1,11 @@
 import React from 'react'
+import Contactlayout from '../Pagelayout/Contactlayout'
 
 const Contact = () => {
   return (
-    <div>Contact</div>
+    <div>
+      <Contactlayout/>
+    </div>
   )
 }
 

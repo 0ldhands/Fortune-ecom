@@ -26,6 +26,10 @@ const Signin = () => {
       (u) => u.username === username && u.password === password
     );
 
+    if(usernameRef.current.value==="admin" && passwordRef.current.value==="Admin@123"){
+      navigate('/Admin')
+    }
+
     if (foundUser) {
       alert("Welcome home!");
       navigate("/Home");

@@ -10,10 +10,10 @@ const Header = () => {
       </div>
       <div>
         <ul>
-        <li className='inline-block me-10'>Home</li>
-        <li className='inline-block me-10'>About</li>
-        <li className='inline-block me-10'>Contact</li>
-        <li className='inline-block me-10'>Setting</li>
+        <li className='inline-block me-10'><Link to='/Home'>Home</Link></li>
+        <li className='inline-block me-10'><Link to='/About'>About</Link></li>
+        <li className='inline-block me-10'><Link to='/Contact'>Contact</Link></li>
+        <li className='inline-block me-10'><Link to='/Setting'>Setting</Link></li>
         <li className='inline-block me-10'><Link to='/Admin'>Admin</Link></li>
       </ul>
       </div>

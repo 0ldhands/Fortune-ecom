@@ -1,9 +1,11 @@
 import axios from 'axios'
-import React, { useContext, useEffect } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { Globalstate } from '../App'
 
 const MainContet = () => {
   const { product, setProduct,cart,setCart } = useContext(Globalstate)
+
+  const[qnt,setQnt]=useState(1)
 
   useEffect(() => {
     const fetchProducts = async () => {
